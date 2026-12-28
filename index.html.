@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetRabisco — Seu pet vira arte!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--blue:#4269e8;--dark:#17213d;--light:#f5f7ff;--purple:#9172ed}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,Arial,sans-serif;color:var(--dark);background:#fff}
+header{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid #edf0fa}
+.nav{max-width:1100px;margin:auto;padding:15px 22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;color:var(--blue)}
+.logo span{color:var(--purple)}
+nav a{color:var(--dark);text-decoration:none;font-weight:800;margin-left:22px;font-size:14px}
+nav a:hover{color:var(--blue)}
+.hero{background:linear-gradient(135deg,#f1f5ff,#f8f3ff);padding:65px 22px}
+.hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.tag{display:inline-block;padding:8px 14px;border-radius:30px;background:#e4ebff;color:var(--blue);font-weight:900;font-size:12px}
+h1{font-size:clamp(38px,5vw,62px);line-height:1.08;margin:20px 0 15px}
+h1 span{color:var(--blue)}
+.hero p{font-size:17px;color:#66718c;line-height:1.8}
+.btn{display:inline-block;padding:15px 24px;border:0;border-radius:13px;background:var(--blue);color:white;font:900 15px Nunito;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px #4269e833;transition:.2s}
+.btn:hover{transform:translateY(-3px);background:#3156d2}
+.hero-art{background:linear-gradient(145deg,#dce7ff,#e8dcff);border-radius:30px;min-height:340px;display:grid;place-items:center;position:relative;overflow:hidden}
+.hero-art .pet{font-size:145px;filter:drop-shadow(0 12px 8px #35426a25)}
+.bubble{position:absolute;background:white;border-radius:16px;padding:12px 17px;font-weight:900;box-shadow:0 8px 25px #25365a18}
+.bubble.one{top:28px;left:20px;transform:rotate(-5deg)}
+.bubble.two{bottom:25px;right:20px;transform:rotate(5deg)}
+section{max-width:1100px;margin:auto;padding:65px 22px}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font-size:34px;margin:0 0 8px}
+.heading p{color:#78839a;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{padding:25px;border:1px solid #e9edf7;border-radius:20px;background:white;box-shadow:0 8px 30px #26365c09}
+.card h3{margin:12px 0 7px}
+.card p{color:#778198;line-height:1.65;margin:0}
+.icon{width:54px;height:54px;border-radius:16px;background:#edf2ff;display:grid;place-items:center;font-size:28px}
+.examples{background:var(--light);max-width:none}
+.examples-inner{max-width:1100px;margin:auto}
+.example{border-radius:22px;padding:25px;text-align:center;background:white;border:1px solid #e9edf7}
+.example .animal{font-size:76px;background:#f0f3ff;border-radius:17px;padding:20px}
+.example h3{margin-bottom:5px}
+.example p{color:#78839a;margin:0}
+.price-area{background:linear-gradient(135deg,#263f9e,#7555d8);color:white;border-radius:25px;padding:38px;text-align:center}
+.price-area h2{font-size:30px;margin:0}
+.price{font-size:53px;font-weight:900;margin:8px}
+.price-area p{color:#e4e8ff}
+.price-area .btn{background:white;color:#3654b7;box-shadow:none}
+.order{max-width:720px;margin:auto;background:#fff;border:1px solid #e8edf7;border-radius:23px;padding:28px;box-shadow:0 12px 35px #23365b0d}
+label{display:block;font-weight:900;margin:17px 0 7px}
+input{width:100%;padding:14px;border:1px solid #dce2ef;border-radius:11px;font:inherit;color:var(--dark);background:#fbfcff;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #4269e81c}
+input[type=file]{background:#f5f7ff}
+.hint{font-size:12px;color:#8490a7;margin-top:7px}
+#preview{display:none;position:relative;margin-top:15px;background:#f1f3fa;border-radius:14px;overflow:hidden}
+#preview img{width:100%;max-height:300px;object-fit:contain;filter:blur(5px)}
+.watermark{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:24px;color:white;text-shadow:0 2px 8px #000}
+.order .btn{width:100%;margin-top:22px}
+.note{font-size:12px;color:#8993a7;line-height:1.7;margin-top:15px}
+.faq{max-width:760px;margin:auto}
+.faq .card{margin-bottom:12px}
+footer{background:#17213d;color:white;text-align:center;padding:35px 20px}
+footer p{color:#c4cce0}
+@media(max-width:720px){
+ nav a{margin-left:10px;font-size:12px}
+ .hero-inner{grid-template-columns:1fr}
+ .hero-art{min-height:250px}
+ .grid{grid-template-columns:1fr}
+ section{padding:48px 18px}
+ .hero{padding:45px 18px}
+ .order{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav">
+<div class="logo">🐾 Pet<span>Rabisco</span></div>
+<nav>
+<a href="#como">Como funciona</a>
+<a href="#exemplos">Exemplos</a>
+<a href="#pedido">Encomendar</a>
+</nav>
+</div>
+</header>
+
+<div class="hero">
+<div class="hero-inner">
+<div>
+<div class="tag">✨ UMA ARTE SÓ DO SEU PET</div>
+<h1>Uma foto. Um pet. Uma arte <span>incrível!</span></h1>
+<p>Seu bichinho merece ser lembrado de um jeito diferente! Transforme a foto dele em uma ilustração divertida, rabiscada e cheia de personalidade.</p>
+<a class="btn" href="#pedido">QUERO ENCOMENDAR →</a>
+</div>
+<div class="hero-art">
+<div class="bubble one">🐾 Feito para seu pet</div>
+<div class="pet">🐶</div>
+<div class="bubble two">Arte com personalidade!</div>
+</div>
+</div>
+</div>
+
+<section id="como">
+<div class="heading">
+<h2>Como funciona?</h2>
+<p>É fácil começar sua encomenda!</p>
+</div>
+<div class="grid">
+<div class="card"><div class="icon">📷</div><h3>1. Escolha uma foto</h3><p>Envie uma foto do seu cachorro, gato, calopsita ou outro animal.</p></div>
+<div class="card"><div class="icon">🎨</div><h3>2. Faça seu pedido</h3><p>Preencha as informações e envie tudo pelo nosso WhatsApp.</p></div>
+<div class="card"><div class="icon">💙</div><h3>3. Receba sua arte</h3><p>Combinamos o pagamento e a entrega da sua encomenda.</p></div>
+</div>
+</section>
+
+<div class="examples" id="exemplos">
+<div class="examples-inner">
+<section>
+<div class="heading">
+<h2>Todo pet merece uma arte!</h2>
+<p>Alguns dos bichinhos que podem virar rabiscos.</p>
+</div>
+<div class="grid">
+<div class="example"><div class="animal">🐶</div><h3>Cachorros</h3><p>Seu melhor amigo em desenho.</p></div>
+<div class="example"><div class="animal">🐱</div><h3>Gatos</h3><p>Personalidade até nos rabiscos.</p></div>
+<div class="example"><div class="animal">🐦</div><h3>Aves e outros</h3><p>Todo bichinho tem seu encanto.</p></div>
+</div>
+</section>
+</div>
+</div>
+
+<section>
+<div class="price-area">
+<h2>Sua arte personalizada</h2>
+<div class="price">R$ 15,00</div>
+<p>Um desenho personalizado para guardar de recordação.</p>
+<a href="#pedido" class="btn">ENCOMENDAR AGORA</a>
+</div>
+</section>
+
+<section id="pedido">
+<div class="heading">
+<h2>Vamos criar sua arte?</h2>
+<p>Preencha os dados para iniciar seu pedido.</p>
+</div>
+<div class="order">
+<label for="foto">📸 Foto do seu pet *</label>
+<input id="foto" type="file" accept="image/png,image/jpeg,image/webp">
+<div class="hint">Formatos JPG, PNG ou WEBP. Até 8 MB.</div>
+<div id="preview"><img id="imagem" alt="Prévia da foto"><div class="watermark">PETRABISCO • PRÉVIA</div></div>
+
+<label for="pet">Nome do pet *</label>
+<input id="pet" placeholder="Ex.: Thor">
+
+<label for="cliente">Seu nome *</label>
+<input id="cliente" placeholder="Seu nome">
+
+<label for="telefone">Seu telefone *</label>
+<input id="telefone" type="tel" placeholder="(31) 99999-9999">
+
+<label for="email">Seu e-mail *</label>
+<input id="email" type="email" placeholder="voce@email.com">
+
+<label for="instagram">Instagram (opcional)</label>
+<input id="instagram" placeholder="@seuinstagram">
+
+<button class="btn" onclick="pedido()">ENVIAR PEDIDO PELO WHATSAPP →</button>
+<div class="note">Ao continuar, os dados preenchidos serão enviados para nosso WhatsApp. A foto não é anexada automaticamente: envie-a também na conversa. O pagamento e a entrega serão combinados por lá.</div>
+</div>
+</section>
+
+<section>
+<div class="heading"><h2>Dúvidas frequentes</h2><p>Saiba mais antes de encomendar.</p></div>
+<div class="faq">
+<div class="card"><h3>Quais animais posso enviar?</h3><p>Cachorros, gatos, calopsitas e outros animais de estimação.</p></div>
+<div class="card"><h3>Qual é o valor?</h3><p>Cada desenho custa R$ 15,00.</p></div>
+<div class="card"><h3>Como recebo minha arte?</h3><p>A forma e o prazo de entrega serão combinados pelo WhatsApp.</p></div>
+</div>
+</section>
+
+<footer>
+<div class="logo" style="color:white">🐾 Pet<span>Rabisco</span></div>
+<p>Seu pet, sua história, sua arte.</p>
+<small>© 2026 PetRabisco. Todos os direitos reservados.</small>
+</footer>
+
+<script>
+const foto=document.getElementById('foto');
+foto.addEventListener('change',function(){
+ const arquivo=this.files[0];
+ if(!arquivo)return;
+ if(arquivo.size>8*1024*1024){
+  alert('Escolha uma foto de até 8 MB.');
+  this.value='';
+  return;
+ }
+ document.getElementById('imagem').src=URL.createObjectURL(arquivo);
+ document.getElementById('preview').style.display='block';
+});
+function pedido(){
+ const arquivo=foto.files[0];
+ const pet=document.getElementById('pet').value.trim();
+ const cliente=document.getElementById('cliente').value.trim();
+ const telefone=document.getElementById('telefone').value.trim();
+ const email=document.getElementById('email').value.trim();
+ const instagram=document.getElementById('instagram').value.trim();
+ if(!arquivo||!pet||!cliente||!telefone||!email){
+  alert('Preencha os campos obrigatórios e escolha a foto do seu pet.');
+  return;
+ }
+ const mensagem='Olá! Quero encomendar no PetRabisco! 🐾\n\n'+
+ 'Nome do pet: '+pet+'\n'+
+ 'Meu nome: '+cliente+'\n'+
+ 'Telefone: '+telefone+'\n'+
+ 'E-mail: '+email+'\n'+
+ 'Instagram: '+(instagram||'Não informado')+'\n'+
+ 'Valor: R$ 15,00\n\n'+
+ 'Vou enviar a foto do meu pet aqui na conversa!';
+ window.open('https://wa.me/5531992417326?text='+encodeURIComponent(mensagem),'_blank');
+}
+</script>
+</body>
+</html>
